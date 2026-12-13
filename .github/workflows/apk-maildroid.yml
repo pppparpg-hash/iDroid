@@ -45,9 +45,13 @@ jobs:
 
       - name: The app is called mailDroid, signed with our key
         run: |
-          grep -rl 'dev\.idroid\.panel' app kernel scripts tools 2>/dev/null | xargs -r sed -i 's/dev\.idroid\.panel/dev.maildroid.panel/g'
-          grep -rl 'Java_dev_idroid_panel' app kernel 2>/dev/null | xargs -r sed -i 's/Java_dev_idroid_panel/Java_dev_maildroid_panel/g'
-          sed -i 's/android:label="iDroid"/android:label="mailDroid"/' app/AndroidManifest.xml
+          for f in $(grep -rl 'dev\.idroid\.panel' app kernel scripts tools 2>/dev/null); do
+            sed 's/dev\.idroid\.panel/dev.maildroid.panel/g' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+          done
+          for f in $(grep -rl 'Java_dev_idroid_panel' app kernel 2>/dev/null); do
+            sed 's/Java_dev_idroid_panel/Java_dev_maildroid_panel/g' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+          done
+          sed 's/android:label="iDroid"/android:label="mailDroid"/' app/AndroidManifest.xml > app/AndroidManifest.xml.tmp && mv app/AndroidManifest.xml.tmp app/AndroidManifest.xml
           mkdir -p build
           base64 --decode build/maildroid.keystore.b64 > build/debug.keystore
       - name: Toolchains
