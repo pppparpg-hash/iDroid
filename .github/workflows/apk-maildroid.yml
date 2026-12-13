@@ -53,7 +53,7 @@ jobs:
           done
           sed 's/android:label="iDroid"/android:label="mailDroid"/' app/AndroidManifest.xml > app/AndroidManifest.xml.tmp && mv app/AndroidManifest.xml.tmp app/AndroidManifest.xml
           mkdir -p build
-          base64 --decode build/maildroid.keystore.b64 > build/debug.keystore
+          base64 -D -i build/maildroid.keystore.b64 -o build/debug.keystore
       - name: Toolchains
         run: |
           echo "ANDROID_NDK=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
