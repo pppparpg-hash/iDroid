@@ -16,7 +16,7 @@ final class PhoneDisplay {
         int valid = 390;
         for (int w : WIDTHS) if (w == requested) valid = w;
         points = valid;
-        this.quality = quality == AUTO || quality == 2 ? quality : 3;
+        this.quality = quality == AUTO || quality == 1 || quality == 2 ? quality : 3;
         scale = this.quality == AUTO ? (saving ? 2 : 3) : this.quality;
         width = points * scale;
         // Round in points first so both backing scales have the same layout and even pixels.
@@ -30,7 +30,7 @@ final class PhoneDisplay {
         if (i < 0 && quality == AUTO && args.contains("--panel")) return null;
         if (i < 0) return standard() ? null : this;
         if (i + 1 < args.size()) {
-            for (int w : WIDTHS) for (int s = 2; s <= 3; s++) {
+            for (int w : WIDTHS) for (int s = 1; s <= 3; s++) {
                 PhoneDisplay candidate = new PhoneDisplay(w, s);
                 if (candidate.spec().equals(args.get(i + 1))) return candidate;
             }
