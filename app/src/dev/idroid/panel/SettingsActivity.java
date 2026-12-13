@@ -218,7 +218,12 @@ public final class SettingsActivity extends Activity {
                     v -> chooseDisplay(prefs, display, true));
             row(screen, getString(R.string.phone_quality), qualityLabel(display),
                     v -> chooseDisplay(prefs, display, false));
-            // The default is worth knowing only while these still are; a choice just made says what it takes.
+            android.content.SharedPreferences panel = getSharedPreferences("panel", MODE_PRIVATE);
+            boolean gpuOn = panel.getBoolean("gpu", true);
+            ui.switchRow(screen, "GPU rendering", gpuOn ? "on — hardware" : "off — the processor", gpuOn, (b, on) -> {
+                panel.edit().putBoolean("gpu", on).apply();
+                b.post(this::render);
+            });            // The default is worth knowing only while these still are; a choice just made says what it takes.
             ui.footer(screen, hint != null ? hint : getString(R.string.display_next_boot));
         }
         g = group(getString(R.string.panel_brightness));
